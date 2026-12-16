@@ -9,6 +9,9 @@ const { createUsersRouter } = require('./modules/users/users.routes');
 const { createPetsRepository } = require('./modules/pets/pets.repository');
 const { createPetsRouter } = require('./modules/pets/pets.routes');
 
+const { createAdminRepository } = require('./modules/admin/admin.repository');
+const { createAdminRouter } = require('./modules/admin/admin.routes');
+
 const app = express();
 
 
@@ -42,6 +45,12 @@ app.use('/api/users', createUsersRouter({
 
 app.use('/api/pets', createPetsRouter({
   repository: createPetsRepository(database),
+  loadSession: createAuthHandlers(authDependencies).loadSession,
+  csrf: createAuthHandlers(authDependencies).csrf,
+}));
+
+app.use('/api/admin', createAdminRouter({
+  repository: createAdminRepository(database),
   loadSession: createAuthHandlers(authDependencies).loadSession,
   csrf: createAuthHandlers(authDependencies).csrf,
 }));
