@@ -5,9 +5,30 @@ Dokumentacija trenutačno implementiranih ruta, HTTP statusa i strukture odgovor
 🟢 **Uspjeh — 2xx** · 🟠 **Greška zahtjeva — 4xx** · 🔴 **Greška servera — 5xx**
 
 > [!NOTE]
-> API je u početnoj fazi. Trenutačno postoje tri GET rute. Nema implementiranih
-> ruta za prijavu, korisnike, ljubimce ni rezervacije. Primjer `/api/examples`
-> koristi podatke iz memorije, a ne iz PostgreSQL baze.
+> Detalji prijave, profila i ljubimaca nalaze se u dokumentima
+> [Google sign-in](docs/google-auth.md), [User profile](docs/user-profile.md),
+> [User settings](docs/user-settings.md) i [Pets](docs/pets.md).
+> Administratorska verifikacija F-014 dokumentirana je u
+> [Admin profile verification](docs/admin-verification.md).
+
+## Administratorska verifikacija (F-014)
+
+| Metoda | Ruta | Opis |
+| --- | --- | --- |
+| GET | `/api/admin/verifications?limit=50&offset=0` | Profili vlasnika i pomagača koji čekaju verifikaciju. |
+| POST | `/api/admin/verifications/:id/approve` | Odobri profil; JSON `{}` ili `{ "reason": "Profile checked." }`. |
+| POST | `/api/admin/verifications/:id/reject` | Odbij profil; obavezan JSON razlog, npr. `{ "reason": "Please correct your name." }`. |
+
+Sve tri rute zahtijevaju administratorsku sesiju (401 bez prijave, 403 za druge
+uloge). POST zahtijeva valjani `Origin` i `X-CSRF-Token`. Uspjeh vraća 200;
+GET vraća `{ profiles, limit, offset }`, a POST `{ profile }`. Neispravan unos
+vraća 400, nepostojeći korisnik ili administrator kao cilj 404, već pregledan
+profil 409, preveliko tijelo 413, a greška baze 503. Promjena statusa, recenzent,
+vrijeme i zapis u `admin_actions` spremaju se u jednoj transakciji.
+
+Prije korištenja primijeniti migraciju `003_admin_verification.sql` nakon 001 i
+002. [Potpuni ugovor API-ja](docs/admin-verification.md) opisuje polja odgovora,
+paginaciju, validaciju, CSRF, audit i vidljivost statusa odbijenom korisniku.
 
 ## Sadržaj
 
@@ -33,11 +54,10 @@ Primjeri ispod koriste lokalnu adresu. Za Render zamijeni osnovnu adresu.
 Stvarna dostupnost Render servisa ovisi o deployu; lokalna provjera ruta ne
 potvrđuje da je ista verzija već objavljena.
 
-- Dokumentirane GET rute ne zahtijevaju autentikaciju, parametre ni tijelo zahtjeva.
+- Javne rute `/`, `/health` i `/api/examples` ne zahtijevaju autentikaciju. Administratorske rute zahtijevaju administratorsku sesiju.
 - API trenutačno nema verzijski prefiks poput `/api/v1`.
 - `/` i `/health` su na korijenu aplikacije; primjer je pod `/api/examples`.
-- Globalni `express.json()` obrađuje JSON zahtjeve sa zadanim limitom od
-  **100 KiB (102 400 bajtova)**. Trenutačne rute ne koriste ulazne JSON podatke.
+- JSON limit ovisi o ruti; administratorske POST rute koriste **16 KiB**.
 - Express automatski podržava i `HEAD` za postojeće GET rute: isti status i
   zaglavlja, bez tijela odgovora.
 
