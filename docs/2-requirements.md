@@ -46,7 +46,7 @@
 | NF-05 | The PWA is usable on common Android screen sizes for owners and helpers, and the administrator views are usable in desktop browsers. Check: run the application on several emulated Android screen sizes and in at least two desktop browsers. | Medium | Team decision (see 2.5) |
 | NF-06 | If creating a Google Calendar event fails, the system retries three times, and the booking stays Accepted. Check: simulate a failed API call and observe the retry and the booking status. | Medium | ToolShare assignment (Google Calendar integration); team decision (see 2.5) |
 | NF-07 | Deleting an account removes the user’s personal data (GDPR-aligned); booking records shared with other users are kept in anonymized form. Check: delete a test account and verify that no personal data remains in the database. | High | GDPR (right to erasure); team decision (see 2.5) |
-| NF-08 | External APIs are accessed only through abstractions: Google Calendar and the QR Code API through the backend service layer, and Google Maps through one map component in the client. Check: code review of the service layer and the map component. | Medium | Team decision (see 2.5) |
+| NF-08 | External APIs are accessed only through abstractions: Google Calendar and the QR Code API through the backend service layer, and the map library (Leaflet with OpenStreetMap tiles) through one map component in the client. Check: code review of the service layer and the map component. | Medium | Team decision (see 2.5) |
 
 
 
@@ -60,7 +60,7 @@
 | A-01 | **Pet Owner**: needs care for a pet; uses the PWA on a mobile device to manage pet profiles, search for helpers, book services, confirm service steps, message the helper, and review the helper. | F-001, F-002, F-003, F-004, F-005, F-007, F-008, F-009, F-010, F-017, F-018 |
 | A-02 | **Pet Helper**: offers pet care services; uses the PWA on a mobile device to manage listings and availability, handle booking requests, confirm service steps, message the owner, view history and earnings, and review the owner. | F-001, F-006, F-007, F-008, F-009, F-010, F-011, F-012, F-013, F-017, F-018 |
 | A-03 | **Administrator**: oversees the platform; uses the administrator views of the PWA in a desktop browser only to verify users, moderate listings, and resolve disputes. | F-001, F-014, F-015, F-016 |
-| A-04 | External systems (Google Maps, Google Calendar, QR Code API, OAuth provider): supporting systems used by the application; not primary actors. | F-001, F-004, F-007, F-008, F-009 |
+| A-04 | External systems (OpenStreetMap tile service, Google Calendar, QR Code API, OAuth provider): supporting systems used by the application; not primary actors. | F-001, F-004, F-007, F-008, F-009 |
 | SH-01 | **Course staff**: review the project and its documentation at the checkpoints; not actors in the application. | No application requirements |
 | SH-02 | **PetPals team**: builds, deploys and documents the application and decides its scope; not an actor in the application. | No application requirements |
 
@@ -78,12 +78,12 @@
 | C-01 | The technical scope matches the assigned ToolShare topic: every ToolShare capability has a PetPals equivalent, and no capability beyond it is added. | Course assignment (ToolShare) | Requirements and use cases are limited to F-001 to F-018 and UC-001 to UC-017; any addition is flagged for team review. |
 | C-02 | Out of scope: real-time location tracking, in-app payment processing (wallets, deposits, escrow), machine learning or recommendation, image analysis, push notification services, and social features beyond reviews. | [Project Scope, 1.3](1-Project-Scope.md#13-project-boundaries) | Reminders are provided by Google Calendar; a Confirm button replaces live tracking. Payment between owner and helper takes place outside the platform, listed rates are informational, and the earnings summary (F-013) is not a financial record. Dispute outcomes are recorded as notes and sanctions without payment handling. Notifications are in-app status changes only; there are no push messages. |
 | C-03 | The booking flow is one-directional: pet owners send requests to helpers; helpers do not browse owner-posted jobs. | [Project Scope, 1.3](1-Project-Scope.md#13-project-boundaries) | No job-posting or application features are designed; verify against the use case list. |
-| C-04 | Four external systems are used: Google Maps API, Google Calendar API, QR Code API (the third API, in place of ToolShare's YouTube Data API), and OAuth 2.0. | [Project Scope, 1.3](1-Project-Scope.md#13-project-boundaries) | Each integration sits behind a service layer (NF-08); no further external services are introduced. |
+| C-04 | Four external systems are used: OpenStreetMap tiles (displayed with Leaflet), Google Calendar API, QR Code API (the third API, in place of ToolShare's YouTube Data API), and OAuth 2.0. | [Project Scope, 1.3](1-Project-Scope.md#13-project-boundaries) | Each integration sits behind a service layer (NF-08); no further external services are introduced. |
 | C-05 | One React PWA serves all roles: pet owners and pet helpers use it on mobile devices, administrators use its administration views in a desktop browser only. | [Project Scope, 1.3](1-Project-Scope.md#13-project-boundaries), team decision (ADR-01) | One client is developed; the administration views are designed and tested for desktop browsers only (NF-05). |
 | AS-01 | Users have a Google account and grant calendar access so that events can be created. | Team assumption | Test sign-in and event creation with test accounts. If access is denied, the booking stays Accepted, no event is created and the user is informed. |
 | AS-02 | Each helper listing has a location that can be shown on the map. | Team assumption | Test listings with and without a valid location. A listing cannot be saved without a valid location. |
 | AS-03 | A booking request captures a start and an end date and time inside an available period, so that calendar events (F-007) carry exact times. | Team assumption | Check the booking request form and the resulting calendar event. |
-| AS-04 | The free usage tiers of the Google Maps and Google Calendar APIs are sufficient for development and demonstration. | Team assumption | Monitor API usage in the provider console during testing and check the current quota and billing terms before relying on it. |
+| AS-04 | The free usage tiers of the OpenStreetMap tile service and Google Calendar APIs are sufficient for development and demonstration. | Team assumption | Monitor API usage in the provider console during testing and check the current quota and billing terms before relying on it. |
 | AS-05 | No registration flow for administrators is designed; verify that an administrator can sign in to the administrator views. Not implemented in the first cycle (see Testing 5.4). | Team assumption | Not implemented in the first cycle (see Testing 5.4). |
 
 ---
@@ -97,6 +97,8 @@
 | 27.10.2026. | NF-01 to NF-08 | The course topic gives no figures, so the team set the measurable targets: search within 3 seconds, 100 map markers, HTTPS and encrypted tokens, 30-minute session timeout, Android screen sizes, three Calendar retries, and external APIs only behind abstractions. Reason: make the requirements verifiable. | Team (MC, BK, MM, TM, FI); recorded here after TA feedback of 19 Nov 2026 |
 | 30.10.2026. | C-05, NF-05 | Two clients (mobile application and web administration panel) replaced by one React PWA for all roles; administrators use it in a desktop browser. Reason: one codebase for mobile and desktop (ADR-01). | Team (all members) |
 | 30.10.2026. | UC-008 | Route display to the handover address removed from scope; the map shows helper markers only. Reason: Out of the scope of this project | Team (all members) |
+| 16.12.2026. | F-003, F-004, NF-08, A-04, C-04, AS-04 | Map provider changed from Google Maps API to Leaflet with OpenStreetMap tiles. Reason: no billing account or API key needed, free to use, and the single map component (NF-08) keeps the change local to the client. | Team (all members) |
+
 
 
 
