@@ -67,7 +67,7 @@ Helper -[hidden]down-> Admin
 ' ==============================================================================
 
 actor "OAuth 2.0 Provider" as IdP <<external system>>
-actor "Google Maps API" as Maps <<external system>>
+actor "OpenStreetMap tile service" as Maps <<external system>>
 actor "Google Calendar API" as Cal <<external system>>
 actor "QR Code API" as QR <<external system>>
 

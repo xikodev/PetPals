@@ -10,7 +10,7 @@
 
 **Versioned PlantUML source:** [`Source puml`](./puml/3-1-petpals-system-UC.puml)
 
-The diagram shows the three roles that interact with PetPals. Pet Owner and Pet Helper use the PWA on mobile devices and both take part in the goals they share (signing in, confirming a service, messaging, rating, reporting a problem). The Administrator uses the administrator views of the PWA. External systems appear as secondary actors where they take part in a user goal: the OAuth 2.0 provider during sign-in, Google Maps during search, Google Calendar when a helper accepts a request, and the QR Code API when a service is confirmed by QR code. QR confirmation is modelled as an `<<extend>>` of the general confirmation use case because the helper chooses between QR code and button for each confirmation.
+The diagram shows the three roles that interact with PetPals. Pet Owner and Pet Helper use the PWA on mobile devices and both take part in the goals they share (signing in, confirming a service, messaging, rating, reporting a problem). The Administrator uses the administrator views of the PWA. External systems appear as secondary actors where they take part in a user goal: the OAuth 2.0 provider during sign-in, the OpenStreetMap tile service during search, Google Calendar when a helper accepts a request, and the QR Code API when a service is confirmed by QR code. QR confirmation is modelled as an `<<extend>>` of the general confirmation use case because the helper chooses between QR code and button for each confirmation.
 
 **Consistency check:** The diagram shows the three roles that use PetPals and the four external systems that take part in a goal. Each main goal has an associated actor. Only the QR confirmation uses `<<extend>>`.
 
@@ -70,7 +70,7 @@ Status: UC-001 and UC-002 are implemented. All other use cases describe the plan
 
 | Field | Description |
 | --- | --- |
-| Primary actor | Pet Owner; secondary actor: Google Maps API |
+| Primary actor | Pet Owner; secondary actor: OpenStreetMap tile service |
 | Requirement ID(s) | F-003, F-004 |
 | Preconditions, if any | The owner is signed in (verified or not). |
 | Main flow | 1. The owner enters a location, either the current location or a point chosen on the map, selects a service type and a date range, and optionally a price range.<br>2. The application returns the matching helpers as a list and as markers on an interactive map.<br>3. The owner selects a marker; the application shows a summary card with the helper's services, rates, average rating and availability for the requested period. |
