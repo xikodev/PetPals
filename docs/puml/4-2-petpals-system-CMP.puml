@@ -5,7 +5,7 @@
 ' @details
 ' One React PWA client serves the Pet Owner, Pet Helper and Administrator roles.
 ' A single Node.js API (modular monolith) applies the business rules and is the
-' only component that accesses PostgreSQL. Google OAuth 2.0, Google Maps,
+' only component that accesses PostgreSQL. Google OAuth 2.0, OpenStreetMap tiles,
 ' Google Calendar and the QR Code API are external systems outside the boundary.
 ' The modules inside the Node.js API are logical modules, not separately
 ' deployed services. Names match the participants of the sequence diagram 4.4.1.
@@ -57,7 +57,7 @@ rectangle "PetPals System" as System {
 }
 
 component "Google OAuth 2.0" as OAuth <<external>>
-component "Google Maps API" as Maps <<external>>
+component "OpenStreetMap tiles" as Maps <<external>>
 component "Google Calendar API" as Calendar <<external>>
 component "QR Code API" as QR <<external>>
 
