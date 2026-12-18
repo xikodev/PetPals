@@ -169,3 +169,16 @@ check.
 `PATCH /api/users/me` updates your first name, last name and profile photo.
 See [User settings API](docs/user-settings.md) for authentication, request fields,
 responses, status codes and a browser test example. Account deletion is not included.
+
+## Administrator verification (F-014)
+
+Pending profile listing and approval/rejection endpoints are documented in
+[Admin profile verification](docs/admin-verification.md). Apply
+`migrations/003_admin_verification.sql` after migrations 001 and 002 before
+using verification writes; it enables the new audit action types.
+
+## Service listings (F-011)
+
+[Service listings API](docs/service-listings.md) documents helper-owned CRUD,
+photo/location validation, soft deletion, and public visibility rules. It uses
+the existing migration 001 tables; no new migration is needed.
