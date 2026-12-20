@@ -105,8 +105,9 @@ legend bottom
   disputes.status:
   open, resolved
 
-  Cancellation and no-show states
-  are not defined in the current draft.
+  Cancellation and no-show states are not defined. 
+  A missing confirmation expires after 15 minutes and the booking keeps its status; 
+  a participant can report a problem (dispute).
 endlegend
 
 @enduml

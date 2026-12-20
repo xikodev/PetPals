@@ -118,7 +118,7 @@ Status: UC-001 and UC-002 are implemented. All other use cases describe the plan
 | Requirement ID(s) | F-008, F-009 |
 | Preconditions, if any | The booking is Accepted (to confirm the start) or In Progress (to confirm completion). |
 | Main flow | 1. At the agreed time the helper initiates the confirmation and chooses the method: QR code when both parties are physically together, or a "Confirm" button for drop-in services where they are not.<br>2. The helper performs their side of the confirmation in the application.<br>3. The owner performs their side with the same method.<br>4. When both sides have confirmed, the booking moves to "In Progress" (start) or "Completed" (completion). |
-| Alternative or failure flows, if any | **1a — QR method chosen:** see UC-010.<br>**3a — Only one side confirms:** the booking does not advance.<br>**3b — Confirmation is not given or is disputed:** either party can report a problem (UC-013). |
+| Alternative or failure flows | **1a — QR method chosen:** see UC-010.<br>**3a — Only one side confirms, or the other party does not appear:** the attempt expires after 15 minutes and the booking does not advance. The helper can start a new attempt (return to step 1).<br>**3b — Confirmation is still not given or is disputed:** either party can report a problem (UC-013). The booking keeps its status until the dispute is resolved (UC-017). |
 | Result | The booking state changes only after both parties confirmed. The confirmation events are kept in the booking record. |
 
 ### UC-010: Confirm by QR code
@@ -129,7 +129,7 @@ Status: UC-001 and UC-002 are implemented. All other use cases describe the plan
 | Requirement ID(s) | F-008, F-009 |
 | Preconditions, if any | A confirmation was initiated (UC-009) and the helper chose the QR method. |
 | Main flow | 1. The application requests a unique QR image from the QR Code API and shows it on the helper's screen. 2. The owner scans it with the application.<br>3. The application records both confirmations. |
-| Alternative or failure flows, if any | **1a — QR image cannot be generated:** the application reports the failure and the helper can retry or choose the button method. |
+| Alternative or failure flows, if any | **1a — QR image cannot be generated:** the application reports the failure and the helper can retry or choose the button method.<br>**2a — The owner does not scan the code in time:** the QR code expires after 15 minutes and is no longer accepted. The helper can generate a new code or choose the button method. |
 | Result | The confirmation step is completed as in UC-009. |
 
 ### UC-011: Exchange booking messages
@@ -162,7 +162,7 @@ Status: UC-001 and UC-002 are implemented. All other use cases describe the plan
 | Requirement ID(s) | F-018 |
 | Preconditions, if any | A booking with the status Accepted, In Progress or Completed exists, for example after a no-show, a pet returned with an issue, or a disputed completion confirmation. |
 | Main flow | 1. The user opens the booking and chooses to report a problem.<br>2. The user describes the problem and submits.<br>3. The application creates a dispute with the status Open for the booking; the booking status does not change. |
-| Alternative or failure flows, if any | None. |
+| Alternative or failure flows, if any | **2a — No-show:** the user describes that the other party did not appear or confirm. The dispute is created as in the main flow; the booking status does not change.<br>**3a — A dispute for this booking is already open:** the application shows the existing dispute instead of creating a second one. |
 | Result | The dispute is available to the administrator (UC-017). |
 
 ### UC-014: View history and earnings
