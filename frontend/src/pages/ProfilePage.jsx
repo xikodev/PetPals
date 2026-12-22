@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useOutletContext } from 'react-router-dom'
 import { logout } from '../api/auth.js'
 import { getMyProfile, updateMyProfile } from '../api/profile.js'
 import ProfileForm from '../components/ProfileForm.jsx'
@@ -19,6 +19,7 @@ const VERIFICATION_LABELS = {
 
 export default function ProfilePage() {
   const navigate = useNavigate()
+  const { syncVerification } = useOutletContext()
   const [loggingOut, setLoggingOut] = useState(false)
   const [logoutError, setLogoutError] = useState('')
   const [status, setStatus] = useState('loading')
@@ -34,6 +35,7 @@ export default function ProfilePage() {
         const data = await getMyProfile()
         if (!active) return
         setProfile(data.profile)
+        syncVerification(data.profile)
         setStatus('ready')
       } catch {
         if (active) setStatus('error')
@@ -44,7 +46,7 @@ export default function ProfilePage() {
     return () => {
       active = false
     }
-  }, [])
+  }, [syncVerification])
 
   async function handleSave(changes) {
     setSaving(true)
@@ -52,6 +54,7 @@ export default function ProfilePage() {
     try {
       const result = await updateMyProfile(changes)
       setProfile(result.profile)
+      syncVerification(result.profile)
       setMessage({ type: 'success', text: 'Profile saved.' })
       return true
     } catch (error) {

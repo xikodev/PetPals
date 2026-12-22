@@ -1,0 +1,8 @@
+.verification-banner { max-width: 976px; margin: 20px auto 0; padding: 14px 18px; display: flex; align-items: flex-start; gap: 14px; border: 1px solid #d5bd85; border-radius: 8px; background: #fff9e9; color: #59451d; }
+.verification-banner-rejected { border-color: #d7a29a; background: #fff1ee; color: #783e35; }
+.verification-banner > i { margin-top: 5px; }
+.verification-banner > div { flex: 1; }
+.verification-banner p { font-size: .9rem; }
+.verification-banner a { white-space: nowrap; color: inherit; font-weight: 600; }
+@media (max-width: 1040px) { .verification-banner { margin-inline: 32px; } }
+@media (max-width: 600px) { .verification-banner { margin-inline: 20px; flex-wrap: wrap; } }
