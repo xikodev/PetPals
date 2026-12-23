@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { logout } from '../api/auth.js'
 import { getMyProfile, updateMyProfile } from '../api/profile.js'
+import DeleteAccount from '../components/DeleteAccount.jsx'
 import ProfileForm from '../components/ProfileForm.jsx'
 import './ProfilePage.css'
 
@@ -19,6 +20,7 @@ const VERIFICATION_LABELS = {
 
 export default function ProfilePage() {
   const navigate = useNavigate()
+  const [deleting, setDeleting] = useState(false)
   const [loggingOut, setLoggingOut] = useState(false)
   const [logoutError, setLogoutError] = useState('')
   const [status, setStatus] = useState('loading')
@@ -91,7 +93,7 @@ export default function ProfilePage() {
             </dd>
           </dl>
 
-          <ProfileForm profile={profile} onSave={handleSave} saving={saving} />
+          <ProfileForm profile={profile} onSave={handleSave} saving={saving || deleting || loggingOut} />
 
           {message && (
             <p
@@ -104,12 +106,14 @@ export default function ProfilePage() {
         </div>
       )}
       <footer className="profile-footer">
-        <button className="profile-logout" type="button" onClick={handleLogout} disabled={loggingOut}>
+        <button className="profile-logout" type="button" onClick={handleLogout} disabled={loggingOut || saving || deleting}>
           <i className="fa-solid fa-right-from-bracket" aria-hidden="true" />
           {loggingOut ? 'Signing out…' : 'Log out'}
         </button>
         {logoutError && <p className="profile-message profile-message-error" role="alert">{logoutError}</p>}
       </footer>
+      {profile && <DeleteAccount disabled={saving || loggingOut} onBusyChange={setDeleting}
+        onDeleted={() => navigate('/login?deleted=1', { replace: true })} />}
     </section>
   )
 }
