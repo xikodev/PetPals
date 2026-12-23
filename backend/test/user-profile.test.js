@@ -103,10 +103,10 @@ test('missing profile returns 404; session and profile failures return safe JSON
   }
 });
 
-test('there is no arbitrary-user lookup or account deletion endpoint', async (t) => {
+test('there is no arbitrary-user lookup and deletion requires CSRF', async (t) => {
   const f = await fixture(t);
   assert.equal((await f.request('/999')).status, 404);
-  assert.equal((await f.request('/me', true, { method: 'DELETE' })).status, 404);
+  assert.equal((await f.request('/me', true, { method: 'DELETE' })).status, 403);
   assert.deepEqual(f.calls, []);
 });
 

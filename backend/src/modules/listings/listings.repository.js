@@ -1,7 +1,7 @@
 const FIELDS = 'id, helper_id, service_type_id, description, rate, rate_unit, photo_url, latitude, longitude, status';
 const PUBLIC_FIELDS = FIELDS.split(', ').map(field => `listing.${field}`).join(', ');
 const VISIBLE = `listing.status = 'published' AND helper.role = 'helper'
-  AND helper.verification_status = 'approved'
+  AND helper.verification_status = 'approved' AND helper.deleted_at IS NULL
   AND (helper.suspended_until IS NULL OR helper.suspended_until <= CURRENT_TIMESTAMP)
   AND category.is_active = TRUE`;
 

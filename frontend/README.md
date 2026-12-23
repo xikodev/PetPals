@@ -86,3 +86,11 @@ docker compose build frontend
 ```
 
 The homepage describes discovery and booking as future features. New users complete registration (role and name) on the /register page after the first Google sign-in; see [Google sign-in](../backend/docs/google-auth.md).
+
+## Account deletion
+
+My profile includes a Delete account section with a typed `DELETE` confirmation.
+It calls `DELETE /api/users/me` with the session CSRF token, displays conflicts
+without leaving the profile, and returns to login after successful deletion.
+Deploy the matching backend and apply migration 004 first. See
+[Account deletion](../backend/docs/account-deletion.md) for retained history and blockers.

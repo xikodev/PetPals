@@ -45,6 +45,14 @@ See [Service listings API](docs/service-listings.md) for request/response fields
 validation, authentication, CSRF, status codes and visibility behavior.
 No database migration beyond the existing schema is required.
 
+## Account deletion
+
+`DELETE /api/users/me` requires an authenticated session, matching Origin,
+CSRF token and JSON `{ "confirmation": "DELETE" }`. Success returns 204 and
+expires the cookie. Unfinished bookings or the last administrator return 409.
+Apply migration 004 before deploying. See [Account deletion](docs/account-deletion.md)
+for cleanup behavior, limits and all response codes.
+
 ## Sadržaj
 
 - [Adrese i slanje zahtjeva](#adrese-i-slanje-zahtjeva)

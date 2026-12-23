@@ -80,8 +80,9 @@ frontend constraints are documented in [Google sign-in](google-auth.md).
 
 ## Account deletion
 
-Not implemented. `DELETE /api/users/me` returns `404`. No user, Google identity,
-session, pet or listing is deleted by this feature.
+`DELETE /api/users/me` now supports confirmed self-service deletion. See
+[Account deletion](account-deletion.md) for confirmation, CSRF, blockers, data
+cleanup and required migration 004.
 
 ## Automated checks
 

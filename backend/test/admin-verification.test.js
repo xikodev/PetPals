@@ -32,7 +32,7 @@ function database() {
           users.splice(0, users.length, ...snapshot.users);
           db.actions = snapshot.actions;
         } else if (sql.startsWith('SELECT')) {
-          assert.match(sql, /WHERE id = \$1 FOR UPDATE/);
+          assert.match(sql, /WHERE id = \$1 AND deleted_at IS NULL FOR UPDATE/);
           return { rows: users.filter(u => u.id === values[0]) };
         } else if (sql.startsWith('UPDATE')) {
           assert.match(sql, /reviewed_by = \$3, reviewed_at = CURRENT_TIMESTAMP WHERE id = \$1/);

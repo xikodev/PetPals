@@ -147,3 +147,26 @@
 .profile-name-fields input:focus-visible {
   border-color: var(--accent);
 }
+
+.account-deletion {
+  margin-top: 40px;
+  padding: 20px;
+  border: 1px solid #bd5252;
+  border-radius: 12px;
+}
+.account-deletion h2 { margin-top: 0; font-size: 1.2rem; }
+.account-deletion form { display: grid; gap: 12px; }
+.account-deletion input {
+  width: 100%; box-sizing: border-box; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg); color: var(--text-h); font: inherit;
+}
+.account-deletion button {
+  padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg); color: var(--text-h); font: inherit; cursor: pointer;
+}
+.account-deletion .delete-account-button { background: #a52c2c; border-color: #a52c2c; color: #fff; }
+.account-deletion button:disabled { opacity: .6; cursor: not-allowed; }
+.account-deletion button:focus-visible, .account-deletion input:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 3px;
+}

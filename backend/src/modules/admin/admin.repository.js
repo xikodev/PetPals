@@ -3,7 +3,7 @@ const PROFILE_FIELDS = 'id, first_name, last_name, email, photo_url, role, verif
 function createAdminRepository(db) {
   async function findPending(limit, offset) {
     const result = await db.query(`SELECT ${PROFILE_FIELDS} FROM users
-      WHERE verification_status = 'pending' AND role IN ('owner', 'helper')
+      WHERE deleted_at IS NULL AND verification_status = 'pending' AND role IN ('owner', 'helper')
       ORDER BY created_at, id LIMIT $1 OFFSET $2`, [limit, offset]);
     return result.rows;
   }
@@ -14,7 +14,7 @@ function createAdminRepository(db) {
       await client.query('BEGIN');
       // Serialize competing reviews and profile updates on the target user.
       const target = await client.query(`SELECT role, verification_status FROM users
-        WHERE id = $1 FOR UPDATE`, [userId]);
+        WHERE id = $1 AND deleted_at IS NULL FOR UPDATE`, [userId]);
       const user = target.rows[0];
       if (!user || !['owner', 'helper'].includes(user.role)) {
         throw Object.assign(new Error('Profile not found.'), { status: 404 });

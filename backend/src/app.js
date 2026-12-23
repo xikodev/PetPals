@@ -42,6 +42,7 @@ const authDependencies = {
 app.use('/api/auth', express.json({ limit: '16kb' }), createAuthRouter(authDependencies));
 app.use('/api/users', createUsersRouter({
   repository: createUsersRepository(database),
+  clearCookie: createAuthHandlers(authDependencies).clearCookie,
   loadSession: createAuthHandlers(authDependencies).loadSession,
   csrf: createAuthHandlers(authDependencies).csrf,
 }));
