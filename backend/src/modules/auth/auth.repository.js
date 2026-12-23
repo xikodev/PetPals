@@ -41,12 +41,12 @@ function createAuthRepository(db) {
   }
 
   async function findUserBySubject(subject) {
-    const result = await db.query(`SELECT ${USER_FIELDS} FROM users WHERE google_subject = $1`, [subject]);
+    const result = await db.query(`SELECT ${USER_FIELDS} FROM users WHERE google_subject = $1 AND deleted_at IS NULL`, [subject]);
     return result.rows[0] || null;
   }
 
   async function findUserById(id) {
-    const result = await db.query(`SELECT ${USER_FIELDS} FROM users WHERE id = $1`, [id]);
+    const result = await db.query(`SELECT ${USER_FIELDS} FROM users WHERE id = $1 AND deleted_at IS NULL`, [id]);
     return result.rows[0] || null;
   }
 
@@ -70,7 +70,7 @@ function createAuthRepository(db) {
       [fields.firstName, fields.lastName, identity.email, identity.photoUrl, fields.role, identity.subject]);
       // Parallel registration never overwrites an existing role or approval.
       const user = inserted.rows[0] || (await client.query(
-        `SELECT ${USER_FIELDS} FROM users WHERE google_subject = $1`, [identity.subject])).rows[0];
+        `SELECT ${USER_FIELDS} FROM users WHERE google_subject = $1 AND deleted_at IS NULL`, [identity.subject])).rows[0];
       const session = await createSession('authenticated', { csrf: randomToken() }, user.id, client);
       await client.query('COMMIT');
       return { user, session };

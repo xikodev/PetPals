@@ -1,8 +1,10 @@
+const { createAccountDeletion } = require('./users.deletion');
+
 function createUsersRepository(db) {
   async function findProfile(userId) {
     const result = await db.query(`SELECT id, first_name, last_name, email,
       photo_url, role, verification_status, suspended_until, created_at
-      FROM users WHERE id = $1`, [userId]);
+      FROM users WHERE id = $1 AND deleted_at IS NULL`, [userId]);
     return result.rows[0] || null;
   }
 
@@ -41,7 +43,7 @@ function createUsersRepository(db) {
       reviewed_at = CASE WHEN role <> 'administrator' AND
         (($2 AND first_name IS DISTINCT FROM $3) OR ($4 AND last_name IS DISTINCT FROM $5))
         THEN NULL ELSE reviewed_at END
-      WHERE id = $1
+      WHERE id = $1 AND deleted_at IS NULL
       RETURNING id, first_name, last_name, email, photo_url, role,
         verification_status, suspended_until, created_at`,
     [userId, Object.hasOwn(fields, 'first_name'), fields.first_name ?? null,
@@ -50,7 +52,7 @@ function createUsersRepository(db) {
     return result.rows[0] || null;
   }
 
-  return { findProfile, findPets, findActiveListings, updateProfile };
+  return { findProfile, findPets, findActiveListings, updateProfile, deleteAccount: createAccountDeletion(db) };
 }
 
 module.exports = { createUsersRepository };

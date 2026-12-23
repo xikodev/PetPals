@@ -104,7 +104,7 @@ function createAuthHandlers({ config, repository, google }) {
     res.status(204).end();
   }
 
-  return { loadSession, csrf, start, callback, me, register, logout };
+  return { loadSession, csrf, start, callback, me, register, logout, clearCookie };
 }
 
 function createAuthRouter(dependencies) {
