@@ -30,6 +30,21 @@ Prije korištenja primijeniti migraciju `003_admin_verification.sql` nakon 001 i
 002. [Potpuni ugovor API-ja](docs/admin-verification.md) opisuje polja odgovora,
 paginaciju, validaciju, CSRF, audit i vidljivost statusa odbijenom korisniku.
 
+## Service listings (F-011)
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| GET | `/api/listings/types` | Active service types. |
+| GET | `/api/listings` | Paginated published listings of approved, unsuspended helpers. |
+| GET | `/api/listings/mine` | Authenticated helper's own listings. |
+| POST | `/api/listings` | Create a listing. |
+| PATCH | `/api/listings/:id` | Update an owned listing. |
+| DELETE | `/api/listings/:id` | Mark an owned listing removed, preserving booking references. |
+
+See [Service listings API](docs/service-listings.md) for request/response fields,
+validation, authentication, CSRF, status codes and visibility behavior.
+No database migration beyond the existing schema is required.
+
 ## Sadržaj
 
 - [Adrese i slanje zahtjeva](#adrese-i-slanje-zahtjeva)
