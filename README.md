@@ -105,7 +105,7 @@ The team has chosen React (PWA) for the client, Node.js with Express for the API
 
 | Technology or service | Planned role in this project | Reason for use or important constraint |
 | --- | --- | --- |
-| Google Maps API | Display nearby helpers as markers on a map. | Location helps owners find suitable nearby care. |
+| Leaflet with OpenStreetMap tiles | Display nearby helpers as markers on an interactive map in the browser. | Location helps owners find suitable nearby care. |
 | Google Calendar API | Create calendar events and reminders after booking acceptance. | Both parties need reminders for the care period; calendar access requires authorization. |
 | QR code service | Generate QR codes for service start and completion confirmation. | Supports confirmation during physical meetings; in-app buttons support confirmation when the parties are apart. |
 | OAuth 2.0 / Google OpenID Connect | Support sign-in through an external provider Google. | Sign-in is separate from administrator verification, which is required before users can send or receive booking requests. |

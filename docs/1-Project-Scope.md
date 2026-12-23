@@ -27,7 +27,6 @@ The expected benefit is that owners can find and book a suitable helper in one p
 | --- | --- |
 | PetPals team (MC, BK, MM, TM, FI) | Designs, builds, deploys and documents the application and decides its scope; responsible for delivering each project cycle. |
 | Course staff (teaching assistant) | Reviews the application and documentation against the course requirements at the checkpoints in weeks 7 and 14. |
-| Google (OAuth, Maps, Calendar) | Provides sign-in, maps and calendar events under its terms and usage limits; PetPals depends on these services (see AS-04 in Requirements). |
 
 **Verification rule:** Pet Owners may browse and prepare booking requests, but cannot submit them until an Administrator approves their account. Pet Helpers may prepare service listings, but cannot receive booking requests until approved.
 
@@ -38,7 +37,7 @@ The expected benefit is that owners can find and book a suitable helper in one p
 
 **Excluded or deferred:** Payment processing. Earnings are only a display of recorded totals and an administrator's dispute decision is recorded, not financially executed. Administrators do not use the owner and helper views, manage booking calendars, list services or take part in ratings. Automated background checks and insurance or guarantee schemes are not part of the project; verification is an administrator's review of the user's name and email. Route display to the handover address (the map shows helper markers only).
 
-**External dependencies:** Google Maps API (map and search markers), Google Calendar API (events and reminders for both parties once a booking is accepted), a QR Code API (unique QR image per booking for start and completion confirmation) and OAuth 2.0 with an external provider such as Google (authentication). The application keeps responsibility for its own booking, listing, review and dispute data.
+**External dependencies:** Leaflet with OpenStreetMap map tiles (map and search markers), Google Calendar API (events and reminders for both parties once a booking is accepted), a QR Code API (unique QR image per booking for start and completion confirmation) and OAuth 2.0 with an external provider such as Google (authentication). The application keeps responsibility for its own booking, listing, review and dispute data.
 
 ## 1.4 Existing Approaches and Project Rationale
 
