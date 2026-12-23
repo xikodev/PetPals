@@ -182,3 +182,10 @@ using verification writes; it enables the new audit action types.
 [Service listings API](docs/service-listings.md) documents helper-owned CRUD,
 photo/location validation, soft deletion, and public visibility rules. It uses
 the existing migration 001 tables; no new migration is needed.
+
+## Account deletion
+
+[Account deletion](docs/account-deletion.md) covers the self-service endpoint,
+anonymization and deployment. Apply `migrations/004_account_deletion.sql` after
+001–003 before deploying this backend version. Integration tests use an explicit
+local `TEST_DATABASE_URL`; they never load the production `.env`.

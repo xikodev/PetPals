@@ -86,7 +86,7 @@ Cross-origin frontend integration follows the cookie/Origin constraints in
 
 The frontend team can render the profile and the relevant collection below it.
 No HTML, edit button or other frontend code is included. Profile editing is
-documented in [User settings API](user-settings.md). Account deletion is not implemented. Use `/api/auth/me` for the existing CSRF token when
+documented in [User settings API](user-settings.md). Account deletion is documented in [Account deletion](account-deletion.md). Use `/api/auth/me` for the existing CSRF token when
 working with mutation endpoints.
 
 `npm test` covers access restrictions, role-specific responses, ownership-scoped

@@ -122,3 +122,10 @@ Also verify migration 002 and the repository queries against PostgreSQL. Neither
 live Google nor database verification has been performed by these unit tests.
 
 Reference: [Google OpenID Connect documentation](https://developers.google.com/identity/openid-connect/openid-connect).
+
+## Deleted accounts
+
+Apply migration 004 before deploying account deletion support. Session and Google
+subject lookups exclude deleted accounts. Deletion revokes existing sessions and
+removes the original Google identity; later sign-in starts a new registration.
+See [Account deletion](account-deletion.md).
