@@ -14,6 +14,8 @@ const { createAdminRouter } = require('./modules/admin/admin.routes');
 
 const { createListingsRepository } = require('./modules/listings/listings.repository');
 const { createListingsRouter } = require('./modules/listings/listings.routes');
+const { createAvailabilityRepository } = require('./modules/availability/availability.repository');
+const { createAvailabilityRouter } = require('./modules/availability/availability.routes');
 
 const app = express();
 
@@ -54,6 +56,12 @@ app.use('/api/pets', createPetsRouter({
 
 app.use('/api/admin', createAdminRouter({
   repository: createAdminRepository(database),
+  loadSession: createAuthHandlers(authDependencies).loadSession,
+  csrf: createAuthHandlers(authDependencies).csrf,
+}));
+
+app.use('/api/listings', createAvailabilityRouter({
+  repository: createAvailabilityRepository(database),
   loadSession: createAuthHandlers(authDependencies).loadSession,
   csrf: createAuthHandlers(authDependencies).csrf,
 }));
