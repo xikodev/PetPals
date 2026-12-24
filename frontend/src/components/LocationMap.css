@@ -1,0 +1,16 @@
+.location-map {
+  height: 280px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  /* Leaflet uses z-index up to 1000; this keeps it below the rest of the page. */
+  isolation: isolate;
+  cursor: crosshair;
+}
+
+.location-pin {
+  display: grid;
+  place-items: end center;
+  color: #a8442e;
+  font-size: 32px;
+  line-height: 1;
+}

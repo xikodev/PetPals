@@ -34,8 +34,61 @@
   font-size: 1.1em;
 }
 
+.listing-card h2::first-letter {
+  text-transform: uppercase;
+}
+
 .listing-card p {
   margin: 0 0 8px;
+}
+
+.listing-form select {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+  text-transform: capitalize;
+}
+
+.listing-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.listing-form-row input,
+.listing-form-row select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.listing-form-location {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.listing-form-location h3,
+.listing-form-location p {
+  margin: 0;
+  font-size: 1em;
+}
+
+.listing-form-location h3 {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.listing-form-location > p {
+  font-size: 0.85em;
+}
+
+.listing-form-location summary {
+  margin-bottom: 8px;
+  cursor: pointer;
 }
 
 .listing-meta {
