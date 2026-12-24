@@ -10,22 +10,28 @@ function isCoordinate(text, max) {
   return text !== '' && Math.abs(Number(text)) <= max
 }
 
-// Form for adding a listing. `onSave(values)` must return a promise: the form
-// stays open and shows the error if it rejects, so nothing typed is lost.
-export default function ListingForm({ serviceTypes, onSave, onCancel }) {
-  const [typeId, setTypeId] = useState('')
-  const [description, setDescription] = useState('')
-  const [rate, setRate] = useState('')
-  const [rateUnit, setRateUnit] = useState('hour')
+// Form for adding or editing a listing (`listing` is the saved one, omit it when adding).
+// `onSave(values)` must return a promise: the form stays open and shows the error
+// if it rejects, so nothing typed is lost.
+export default function ListingForm({ listing, serviceTypes, onSave, onCancel }) {
+  // If the saved type is no longer active, the helper has to choose a new one.
+  const [typeId, setTypeId] = useState(
+    serviceTypes.some((type) => type.id === listing?.service_type_id) ? String(listing.service_type_id) : '',
+  )
+  const [description, setDescription] = useState(listing?.description ?? '')
+  const [rate, setRate] = useState(String(listing?.rate ?? ''))
+  const [rateUnit, setRateUnit] = useState(listing?.rate_unit ?? 'hour')
   // Set by a click on the map, or typed by hand when the map cannot be used.
-  const [latitude, setLatitude] = useState('')
-  const [longitude, setLongitude] = useState('')
+  const [latitude, setLatitude] = useState(String(listing?.latitude ?? ''))
+  const [longitude, setLongitude] = useState(String(listing?.longitude ?? ''))
+  // Only a newly chosen photo; empty keeps the saved one.
   const [photo, setPhoto] = useState('')
   const [preparingPhoto, setPreparingPhoto] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const fileInput = useRef(null)
 
+  const preview = photo || listing?.photo_url
   const busy = saving || preparingPhoto
   const hasLocation = isCoordinate(latitude, 90) && isCoordinate(longitude, 180)
 
@@ -45,7 +51,7 @@ export default function ListingForm({ serviceTypes, onSave, onCancel }) {
   }
 
   function findProblem() {
-    if (!photo) return 'Add a photo for your listing.'
+    if (!preview) return 'Add a photo for your listing.'
     if (!typeId) return 'Choose a service type.'
     if (!description.trim()) return 'Description is required.'
     if (!RATE_PATTERN.test(rate)) return 'Enter a rate of 0 or more with at most two decimal places.'
@@ -73,7 +79,7 @@ export default function ListingForm({ serviceTypes, onSave, onCancel }) {
         rate_unit: rateUnit,
         latitude: Number(latitude),
         longitude: Number(longitude),
-        photo_data: photo,
+        ...(photo && { photo_data: photo }),
       })
     } catch (failure) {
       setError(failure.message)
@@ -83,20 +89,20 @@ export default function ListingForm({ serviceTypes, onSave, onCancel }) {
 
   return (
     <form className="pet-form listing-form" onSubmit={handleSubmit} noValidate>
-      <h2>Add a listing</h2>
+      <h2>{listing ? 'Edit listing' : 'Add a listing'}</h2>
 
       <fieldset disabled={busy}>
         <div className="pet-photo-editor">
           <div className="pet-photo-preview">
-            {photo ? (
-              <img src={photo} alt="Selected listing" />
+            {preview ? (
+              <img src={preview} alt="Selected listing" />
             ) : (
               <i className="fa-solid fa-paw" aria-hidden="true" />
             )}
           </div>
           <div className="pet-photo-controls">
             <button type="button" className="pets-button" onClick={() => fileInput.current.click()}>
-              <i className="fa-solid fa-camera" aria-hidden="true" /> {photo ? 'Change photo' : 'Choose photo'}
+              <i className="fa-solid fa-camera" aria-hidden="true" /> {preview ? 'Change photo' : 'Choose photo'}
             </button>
             {preparingPhoto && <p role="status">Preparing photo…</p>}
             <p className="pet-form-hint">A photo is required. JPEG, PNG or WebP, up to 5 MB.</p>
@@ -203,7 +209,7 @@ export default function ListingForm({ serviceTypes, onSave, onCancel }) {
 
       <div className="pet-form-actions">
         <button type="submit" className="pets-button pets-button-primary" disabled={busy}>
-          {saving ? 'Saving…' : 'Save draft'}
+          {saving ? 'Saving…' : listing ? 'Save changes' : 'Save draft'}
         </button>
         <button type="button" className="pets-button" onClick={onCancel} disabled={busy}>
           Cancel

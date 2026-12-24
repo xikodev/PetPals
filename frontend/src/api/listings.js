@@ -33,3 +33,13 @@ export async function getServiceTypes() {
 export async function createListing(values) {
   return (await request('', 'POST', values)).listing
 }
+
+// Send only the fields to change; the backend keeps the others.
+export async function updateListing(id, values) {
+  return (await request(`/${encodeURIComponent(id)}`, 'PATCH', values)).listing
+}
+
+// The backend does not erase the listing, it gives it the final status 'removed'.
+export async function deleteListing(id) {
+  await request(`/${encodeURIComponent(id)}`, 'DELETE')
+}
