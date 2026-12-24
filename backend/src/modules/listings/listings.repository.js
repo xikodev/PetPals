@@ -49,4 +49,4 @@ function createListingsRepository(db) {
   return { findTypes, findPublic, findOwn, create, update, remove };
 }
 
-module.exports = { createListingsRepository };
+module.exports = { createListingsRepository, VISIBLE };
