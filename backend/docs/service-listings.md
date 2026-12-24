@@ -1,8 +1,10 @@
 # Service listings CRUD (F-011)
 
 Uses `service_listings` and `service_types` from migration 001. No additional
-migration is required. This API manages listing details and publication;
-availability calendars and full location/date/price search are separate work.
+migration is required for listing CRUD. This API manages listing details and publication.
+Availability and blocked-period endpoints are documented in
+[Listing availability](listing-availability.md). The calendar UI and full
+location/date/price search are separate work.
 
 ## Endpoints
 
