@@ -7,6 +7,8 @@ import ProfilePage from './pages/ProfilePage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegistrationPage from './pages/RegistrationPage.jsx'
 import RequireLogin from './components/RequireLogin.jsx'
+import BookingDetailPage from './pages/BookingDetailPage.jsx'
+import BookingsPage from './pages/BookingsPage.jsx'
 import MyListingsPage from './pages/MyListingsPage.jsx'
 import MyPetsPage from './pages/MyPetsPage.jsx'
 
@@ -42,6 +44,7 @@ function Layout() {
                 <NavLink to="/profile">My profile</NavLink>
                 <NavLink to="/my-pets">My pets</NavLink>
                 <NavLink to="/my-listings">My listings</NavLink>
+                <NavLink to="/bookings">My bookings</NavLink>
               </>
             ) : (
               <NavLink className="nav-signin" to="/login"><i className="fa-brands fa-google" aria-hidden="true" /><span>Sign in</span></NavLink>
@@ -68,6 +71,8 @@ export default function App() {
           <Route path="profile" element={<ProfilePage />} />
           <Route path="my-pets" element={<MyPetsPage />} />
           <Route path="my-listings" element={<MyListingsPage />} />
+          <Route path="bookings" element={<BookingsPage />} />
+          <Route path="bookings/:id" element={<BookingDetailPage />} />
         </Route>
       </Route>
     </Routes>
