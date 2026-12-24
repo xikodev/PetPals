@@ -1,0 +1,100 @@
+.bookings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 36px 24px;
+  text-align: left;
+}
+
+.bookings-page h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 5vw, 2.4rem);
+}
+
+.bookings-page h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.bookings-page h1::first-letter,
+.booking-card strong::first-letter {
+  text-transform: uppercase;
+}
+
+.bookings-empty {
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.booking-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.booking-card:hover {
+  border-color: var(--accent);
+}
+
+.booking-card strong {
+  /* ::first-letter does not work on inline text. */
+  display: inline-block;
+  color: var(--text-h);
+}
+
+.booking-card-top,
+.booking-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.booking-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.booking-facts {
+  margin: 0;
+}
+
+.booking-facts dt {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.booking-facts dd {
+  margin: 0 0 8px;
+}
+
+.booking-reviews {
+  margin: 0;
+  padding-left: 20px;
+}

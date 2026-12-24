@@ -1,0 +1,24 @@
+.booking-status {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #f1f3f1;
+  color: var(--text-h);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.booking-status-requested {
+  background: #fbeecb;
+  color: #5c4308;
+}
+
+.booking-status-accepted,
+.booking-status-in_progress {
+  background: #dcebe0;
+}
+
+.booking-status-declined {
+  background: #f6e7e2;
+  color: #6f2b1c;
+}
